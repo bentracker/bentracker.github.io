@@ -23,7 +23,6 @@ header, section, footer { max-width: 1080px; margin: auto; padding: 32px max(20p
 header { text-align: center; padding-top: 56px; }
 h1 { margin: 0; font-size: clamp(40px, 7vw, 60px); line-height: 1.05; }
 h2 { margin: 0 0 20px; font-size: 30px; line-height: 1.15; }
-h3 { margin: 0 0 4px; font-size: 20px; }
 p { margin: 0; }
 a { color: var(--blue); }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -40,14 +39,12 @@ figcaption { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; just
 .share { padding: 3px 12px; border: 2px solid var(--frame); border-radius: 4px; font-weight: 700; }
 .share.win { border-color: var(--won); }
 .share.loss { border-color: var(--lost); }
-.features, .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 40px; }
-.features p, .steps p, details p { color: var(--muted); }
-.steps { margin: 0; padding-left: 1.3em; }
-.steps li::marker { color: var(--blue); font-size: 20px; font-weight: 700; }
+ul { margin: 0; padding-left: 1.2em; font-size: 20px; line-height: 1.8; }
+li::marker { color: var(--blue); }
 details { border-top: 1px solid var(--line); }
 details:last-child { border-bottom: 1px solid var(--line); }
 summary { padding: 14px 0; font-size: 19px; font-weight: 600; cursor: pointer; }
-details p { max-width: 44em; padding-bottom: 16px; }
+details p { max-width: 44em; color: var(--muted); padding-bottom: 16px; }
 footer { padding-block: 24px 48px; font-size: 14px; color: var(--muted); }
 </style>
 </head>
@@ -72,52 +69,49 @@ footer { padding-block: 24px 48px; font-size: 14px; color: var(--muted); }
 
 <section>
   <h2>Features</h2>
-  <div class="features">
-    <div><h3>Replays</h3><p>Step through a fight one attack at a time, or let it play.</p></div>
-    <div><h3>Odds</h3><p>After a fight, see how often those two boards win, tie or lose.</p></div>
-    <div><h3>History</h3><p>Your finished games are kept on your PC, with their fights.</p></div>
-    <div><h3>Animation skip</h3><p>Optional, and off until you turn it on. Jumps past long combat animations by briefly dropping the game's connection.</p></div>
-  </div>
+  <ul>
+    <li>Replay your fights, one attack at a time.</li>
+    <li>See your odds to win, tie or lose.</li>
+    <li>Watch the simulated fights, even the 0.1% win.</li>
+    <li>Look back at your past games.</li>
+    <li>Skip long combat animations (optional).</li>
+  </ul>
 </section>
 
 <section>
   <h2>Install it</h2>
-  <ol class="steps">
-    <li><h3>Unzip it</h3><p>Right-click the downloaded file and choose Extract All. Put the folder somewhere it can stay, such as Documents: your history is saved inside it.</p></li>
-    <li><h3>Start BenTracker.exe</h3><p>If Windows says it protected your PC, click More info, then Run anyway. BenTracker opens in your browser.</p></li>
-    <li><h3>Restart Hearthstone once</h3><p>If the game was already open, close it and start it again so that BenTracker can follow it. Then play.</p></li>
-  </ol>
+  <ul>
+    <li>Unzip it somewhere it can stay.</li>
+    <li>Run BenTracker.exe.</li>
+    <li>Restart Hearthstone if it was open.</li>
+  </ul>
 </section>
 
 <section>
   <h2>Questions</h2>
   <details>
     <summary>Why does Windows warn me?</summary>
-    <p>BenTracker isn't signed with a paid certificate, so Windows doesn't know who made it. Only run it if you got it from this page or from someone you trust.</p>
+    <p>Windows doesn't know who made BenTracker. To start it, click More info, then Run anyway..</p>
   </details>
   <details>
     <summary>How do I turn on the animation skip?</summary>
-    <p>Close BenTracker with Exit on its icon by the clock. Right-click BenTracker.exe, choose Run as administrator, then turn on Animation skip in the settings. Windows only lets an administrator drop a connection. Everything else works without it.</p>
+    <p>Close BenTracker. Right-click BenTracker.exe, choose Run as administrator, then turn on Animation skip in the settings.</p>
   </details>
   <details>
     <summary>Is the animation skip allowed?</summary>
-    <p>Blizzard has not approved it. It makes Hearthstone disconnect and reconnect during your game, so use it at your own risk, or leave it off.</p>
+    <p>Blizzard has not approved it. It makes Hearthstone disconnect and reconnect during your game. Use it at your own risk or leave it off.</p>
   </details>
   <details>
-    <summary>What does it read, and what does it send?</summary>
-    <p>It reads Hearthstone's log files, and your rating and the lobby's player names and tribes from the running game's memory. It also changes Hearthstone's log settings so the game writes those files. Your games stay on your PC. It goes online only to look for updates on GitHub and to download card data and art from HearthstoneJSON.</p>
-  </details>
-  <details>
-    <summary>How do I update it?</summary>
-    <p>You don't have to. It looks for a new version each time it starts and installs it by itself.</p>
+    <summary>What does it read/write?</summary>
+    <p>It reads Hearthstone's memory and power logs. It goes online to look for updates on GitHub and to download card art/data.</p>
   </details>
   <details>
     <summary>I closed the page. Is it still running?</summary>
-    <p>Yes. Right-click its icon by the clock to open the page again, or to exit.</p>
+    <p>Yes. Close it via the icon in the tray.</p>
   </details>
   <details>
     <summary>How do I remove it?</summary>
-    <p>Choose Exit on its icon by the clock, then delete the folder. That deletes your saved history too.</p>
+    <p>Delete the folder...</p>
   </details>
 </section>
 
